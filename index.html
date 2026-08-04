@@ -24,7 +24,16 @@
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; position: relative; }
+  .langswitch {
+    position: absolute; top: 16px; right: 24px; display: flex; gap: 2px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+  }
+  .langswitch button {
+    border: 0; background: transparent; color: var(--muted); font: inherit;
+    font-size: 0.8rem; font-weight: 600; padding: 3px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .langswitch button.active { background: var(--accent); color: #fff; }
   header.hero { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
   .hero img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); }
   h1 { font-size: 2rem; line-height: 1.2; }
@@ -80,7 +89,8 @@
   .inline-info { font-size: 0.93rem; color: var(--muted); }
   footer { margin-top: 56px; color: var(--muted); font-size: 0.8rem; text-align: center; }
   @media (max-width: 560px) {
-    .wrap { padding-top: 32px; }
+    .wrap { padding-top: 56px; }
+    .langswitch { top: 12px; right: 16px; }
     .hero { gap: 18px; }
     .hero img { width: 88px; height: 88px; }
     .dates { white-space: normal; }
@@ -89,6 +99,11 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="langswitch" role="group" aria-label="Language">
+    <button type="button" data-lang="tr">TR</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+  <div id="lang-en">
   <header class="hero">
     <img src="assets/photo.jpg" alt="Umut Cansu">
     <div>
@@ -275,7 +290,214 @@
   <h2>Interests</h2>
   <p class="inline-info">Embedded &amp; DIY Electronics · Linux &amp; Operating Systems · AI &amp; LLMs</p>
 
-  <footer>Generated from <a href="https://github.com/umutcansu/CVBuilder">resume.json</a> · Last updated 2026-08-04</footer>
+  <footer>Generated from: <a href="https://github.com/umutcansu/CVBuilder">resume.json</a> · Last updated: 2026-08-04</footer></div>
+  <div id="lang-tr" hidden>
+  <header class="hero">
+    <img src="assets/photo.jpg" alt="Umut Cansu">
+    <div>
+      <h1>Umut Cansu</h1>
+      <p class="label">Kıdemli Yazılım Geliştirici</p>
+      <div class="chips"><span class="chip">İstanbul, Türkiye</span><a class="chip" href="mailto:umutcansu@gmail.com">umutcansu@gmail.com</a><a class="chip" href="tel:+905325088875">+90 532 508 88 75</a><a class="chip" href="https://github.com/umutcansu">github.com/umutcansu</a><a class="chip" href="https://tr.linkedin.com/in/umut-cansu-85465885">tr.linkedin.com/in/umut-cansu-85465885</a></div>
+    </div>
+  </header>
+
+  <div class="actions"><a class="btn" href="UmutCansu-Ozgecmis.pdf" download>Özgeçmişi İndir (PDF)</a></div>
+
+  <p class="summary">Mobil, backend, masaüstü (WPF) ve IoT sistemleri alanında 12+ yıllık deneyime sahip kıdemli yazılım geliştirici. Ödeme sistemleri (SoftPOS, mobil bankacılık) ve JVM geliştirici araçları alanında derin uzmanlık; JetBrains Marketplace ve Gradle Plugin Portal'da yayınlanmış dört eklenti. Temiz mimariye ve geliştirme süreçlerindeki manuel işleri ortadan kaldıran otomasyona odaklı.</p>
+
+  <h2>İş Deneyimi</h2>
+  
+      <article class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Kıdemli Yazılım Geliştirici</h3>
+            <p class="org"><a href="https://provisionpay.com/">Provisionpay</a> · İstanbul</p>
+          </div>
+          <span class="dates">Şub 2024 – Halen</span>
+        </div>
+        <p class="entry-summary">Android cihazları temassız ödeme terminaline dönüştüren SoftPOS ödeme platformu.</p>
+        <ul><li>SoftPOS ödeme uygulamasının çekirdek özelliklerini OWASP güvenlik standartlarına uygun olarak Kotlin ve Java ile geliştiriyorum</li><li>JSON konfigürasyonundan white-label uygulama varyantları üreten dinamik product-flavor Gradle eklentisini tasarlayıp geliştirdim (Kotlin DSL &amp; Groovy)</li><li>Ekibin geliştirme akışını hızlandıran şirket içi Android Studio / IntelliJ Platform eklentileri geliştirdim</li><li>Kritik ödeme akışlarını güvence altına alan Android instrumented test paketleri yazdım</li></ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Kıdemli Yazılım Geliştirici</h3>
+            <p class="org"><a href="https://www.innova.com.tr/">Innova (Türk Telekom)</a> · İstanbul</p>
+          </div>
+          <span class="dates">Şub 2023 – Eki 2023</span>
+        </div>
+        <p class="entry-summary">Türk Telekom kurumsal uygulamaları için Android geliştirme.</p>
+        <ul><li>Türk Telekom'un MOIM uygulamasını ve Dijital İmza Sistemleri'ni (DİS) geliştirdim</li><li>Kotlin ve Java ile MVVM, Hilt, Coroutines, Navigation (Safe Args), LiveData ve Retrofit kullanarak özellikler geliştirdim</li></ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Kıdemli Yazılım Geliştirici</h3>
+            <p class="org"><a href="https://yazara.com/">Yazara (PayCore)</a> · İstanbul</p>
+          </div>
+          <span class="dates">May 2022 – Şub 2023</span>
+        </div>
+        <p class="entry-summary">SoftPOS temassız ödeme çözümü.</p>
+        <ul><li>Java ve JNI ile native katmana yakın çalışarak Yazara SoftPOS ödeme uygulamasını geliştirdim</li><li>Dagger ve Retrofit kullanarak özellikler ve servis entegrasyonları gerçekleştirdim</li></ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Kıdemli Yazılım Geliştirici</h3>
+            <p class="org"><a href="https://www.intertech.com.tr/">Intertech (DenizBank)</a> · İstanbul</p>
+          </div>
+          <span class="dates">Oca 2021 – May 2022</span>
+        </div>
+        <p class="entry-summary">MobilDeniz — DenizBank'ın mobil bankacılık uygulaması.</p>
+        <ul><li>MobilDeniz mobil bankacılık uygulaması için son kullanıcıya dönük özellikler geliştirdim</li><li>Büyük ölçekli bir bankacılık kod tabanında Kotlin ve Java ile MVVM, Hilt, RxJava, LiveData ve Retrofit kullandım</li></ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Kıdemli Yazılım Geliştirici</h3>
+            <p class="org"><a href="https://ideateknoloji.com.tr/">İdea Teknoloji</a> · İstanbul</p>
+          </div>
+          <span class="dates">Mar 2020 – Oca 2021</span>
+        </div>
+        <p class="entry-summary">CRM ürün geliştirme.</p>
+        <ul><li>VisionPlus CRM ürününü full-stack geliştirici olarak inşa ettim: Android istemci ve .NET backend</li></ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Yazılım Geliştirici</h3>
+            <p class="org"><a href="https://www.onuss.com/">Onuss</a> · İstanbul</p>
+          </div>
+          <span class="dates">Kas 2018 – Şub 2020</span>
+        </div>
+        <p class="entry-summary">Saha servisi ve lojistik yazılımları.</p>
+        <ul><li>Android uygulamaları ve .NET backend servisleri geliştirdim</li><li>Operasyonel planlama için rota optimizasyonu işlevi geliştirdim</li></ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Yazılım Geliştirici</h3>
+            <p class="org"><a href="https://tamas.vw.com.tr/">Volkswagen Tamaş</a> · İstanbul</p>
+          </div>
+          <span class="dates">May 2013 – Tem 2018</span>
+        </div>
+        <p class="entry-summary">Volkswagen bayi operasyonları için şirket içi yazılım geliştirme.</p>
+        <ul><li>Şirket genelinde kullanılan tüm şirket içi uygulamaların (.NET, WPF) geliştirilmesinden ve bakımından tek başıma sorumluydum</li><li>Yazılım geliştirmenin yanında ağ cihazlarının kurulum ve yapılandırmasını yönettim</li></ul>
+      </article>
+
+  <h2>Açık Kaynak Projeler</h2>
+  <div class="grid">
+      <a class="card" href="https://plugins.jetbrains.com/plugin/28877-gradleartisan">
+        <h3>GradleArtisan</h3>
+        <p class="card-type">JetBrains Marketplace</p>
+        <p>Karmaşık Gradle görevlerini editörden ayrılmadan çalıştırma, favorilere ekleme ve dinamik olarak oluşturma imkânı sunan IDE araç penceresi.</p>
+        <p class="card-tags"><span>IntelliJ Platform</span><span>Gradle</span><span>Kotlin</span></p>
+      </a>
+      <a class="card" href="https://plugins.jetbrains.com/plugin/28654-completor">
+        <h3>Completor</h3>
+        <p class="card-type">JetBrains Marketplace</p>
+        <p>Harici veri kaynaklarından beslenen dinamik kod tamamlama.</p>
+        <p class="card-tags"><span>IntelliJ Platform</span><span>Kotlin</span></p>
+      </a>
+      <a class="card" href="https://plugins.gradle.org/plugin/io.github.umutcansu.dynamicflavor">
+        <h3>Dynamic Flavor</h3>
+        <p class="card-type">Gradle Plugin Portal</p>
+        <p>Android product flavor'larını JSON kaynağından dinamik olarak oluşturan Gradle eklentisi.</p>
+        <p class="card-tags"><span>Gradle</span><span>Android</span><span>Kotlin</span></p>
+      </a>
+      <a class="card" href="https://plugins.gradle.org/plugin/io.github.umutcansu.resolvedartifactsexporter">
+        <h3>Resolved Artifacts Exporter</h3>
+        <p class="card-type">Gradle Plugin Portal</p>
+        <p>Bir JVM veya Android projesinin çözümlenen tüm bağımlılıklarını (.jar/.aar) bulup filtreleyerek Nexus veya Artifactory gibi özel bir Maven deposuna yükleyen Gradle eklentisi.</p>
+        <p class="card-tags"><span>Gradle</span><span>Maven</span><span>Kotlin</span></p>
+      </a></div>
+
+  <h2>Yetenekler</h2>
+  
+      <div class="skillgroup">
+        <h3>Android Geliştirme</h3>
+        <p class="tags"><span>Kotlin</span><span>Java</span><span>Android SDK</span><span>Jetpack (MVVM, Hilt, Navigation, LiveData)</span><span>Coroutines</span><span>RxJava</span><span>JNI / NDK</span><span>Instrumented Testing</span></p>
+      </div>
+      <div class="skillgroup">
+        <h3>Geliştirici Araçları</h3>
+        <p class="tags"><span>Gradle Plugin Geliştirme</span><span>IntelliJ Platform SDK</span><span>Android Studio Eklentileri</span><span>Kotlin DSL</span><span>Build Otomasyonu</span></p>
+      </div>
+      <div class="skillgroup">
+        <h3>Backend &amp; Masaüstü</h3>
+        <p class="tags"><span>C#</span><span>.NET MVC</span><span>WPF</span><span>T-SQL</span><span>RDBMS</span><span>REST API'ler</span></p>
+      </div>
+      <div class="skillgroup">
+        <h3>Ödeme Sistemleri</h3>
+        <p class="tags"><span>SoftPOS</span><span>Mobil Bankacılık</span><span>OWASP Standartları</span></p>
+      </div>
+      <div class="skillgroup">
+        <h3>Diğer</h3>
+        <p class="tags"><span>JavaScript</span><span>Node.js</span><span>Python</span><span>Bash</span><span>Xamarin</span></p>
+      </div>
+      <div class="skillgroup">
+        <h3>IoT &amp; Gömülü</h3>
+        <p class="tags"><span>Arduino</span><span>Raspberry Pi</span><span>ESP Modülleri</span><span>GSM Modülleri</span></p>
+      </div>
+
+  <h2>Eğitim</h2>
+  
+      <article class="entry slim">
+        <div class="entry-head">
+          <div>
+            <h3>Anadolu Üniversitesi</h3>
+            <p class="org">Lisans — Yönetim Bilişim Sistemleri</p>
+          </div>
+          <span class="dates">Eki 2020 – Oca 2025</span>
+        </div>
+      </article>
+      <article class="entry slim">
+        <div class="entry-head">
+          <div>
+            <h3>Beykent Üniversitesi</h3>
+            <p class="org">Ön Lisans — Bilgisayar Programcılığı</p>
+          </div>
+          <span class="dates">Eyl 2015 – Haz 2017</span>
+        </div>
+      </article>
+      <article class="entry slim">
+        <div class="entry-head">
+          <div>
+            <h3>Avcılar Ticaret Meslek Lisesi</h3>
+            <p class="org">Lise — Web Programcılığı</p>
+          </div>
+          <span class="dates">Eyl 2006 – Haz 2010</span>
+        </div>
+      </article>
+
+  <h2>Sertifikalar</h2>
+  <ul class="plain"><li>C# ile Nesne Yönelimli Programlama — C ve Sistem Programcıları Derneği (CSD) <span class="dates">(2013)</span></li><li>ASP.NET MVC ve JavaScript — C ve Sistem Programcıları Derneği (CSD) <span class="dates">(2015)</span></li><li>Android Programlama — C ve Sistem Programcıları Derneği (CSD) <span class="dates">(2017)</span></li><li>Java &amp; Java Web (Spring) — C ve Sistem Programcıları Derneği (CSD) <span class="dates">(2020)</span></li><li>Yapay Zekâ — Makine Öğrenmesi — C ve Sistem Programcıları Derneği (CSD) <span class="dates">(2020)</span></li></ul>
+
+  <h2>Diller</h2>
+  <p class="inline-info"><strong>Türkçe</strong> Ana dil · <strong>İngilizce</strong> Profesyonel çalışma yetkinliği</p>
+
+  <h2>İlgi Alanları</h2>
+  <p class="inline-info">Gömülü Sistemler &amp; DIY Elektronik · Linux &amp; İşletim Sistemleri · Yapay Zekâ &amp; LLM'ler</p>
+
+  <footer>Kaynak: <a href="https://github.com/umutcansu/CVBuilder">resume.json</a> · Son güncelleme: 2026-08-04</footer></div>
 </div>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.langswitch button');
+    function setLang(lang) {
+      document.getElementById('lang-en').hidden = lang !== 'en';
+      document.getElementById('lang-tr').hidden = lang !== 'tr';
+      document.documentElement.lang = lang;
+      buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+      try { localStorage.setItem('cv-lang', lang); } catch (e) {}
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.dataset.lang); });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem('cv-lang'); } catch (e) {}
+    var initial = saved || ((navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+    setLang(initial === 'tr' ? 'tr' : 'en');
+  })();
+</script>
 </body>
 </html>
