@@ -95,6 +95,36 @@
     .hero img { width: 88px; height: 88px; }
     .dates { white-space: normal; }
   }
+  @media print {
+    :root {
+      --bg: #fff; --card: #fff; --text: #000; --muted: #333;
+      --accent: #14524a; --accent-soft: #f0f0f0; --border: #bbb;
+    }
+    .langswitch, .actions, footer { display: none !important; }
+    body { background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    h2 { margin: 18px 0 10px; }
+    .entry, .card, .skillgroup { break-inside: avoid; }
+    .entry, .card { padding: 10px 14px; margin-bottom: 8px; }
+    .hero img { width: 80px; height: 80px; border-width: 2px; }
+    a { color: var(--text); }
+    .card h3, .label { color: var(--accent); }
+  }
+  @media print {
+    :root {
+      --bg: #fff; --card: #fff; --text: #000; --muted: #333;
+      --accent: #14524a; --accent-soft: #f0f0f0; --border: #bbb;
+    }
+    .langswitch, .actions, footer { display: none !important; }
+    body { background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    h2 { margin: 18px 0 10px; }
+    .entry, .card, .skillgroup { break-inside: avoid; }
+    .entry, .card { padding: 10px 14px; margin-bottom: 8px; }
+    .hero img { width: 80px; height: 80px; border-width: 2px; }
+    a { color: var(--text); }
+    .card h3, .label { color: var(--accent); }
+  }
 </style>
 </head>
 <body>
@@ -290,7 +320,7 @@
   <h2>Interests</h2>
   <p class="inline-info">Embedded &amp; DIY Electronics · Linux &amp; Operating Systems · AI &amp; LLMs</p>
 
-  <footer>Generated from: <a href="https://github.com/umutcansu/CVBuilder">resume.json</a> · Last updated: 2026-08-04</footer></div>
+  <footer>Generated from: <a href="https://github.com/umutcansu/CVBuilder">resume.json</a> · Last updated: 2026-08-05</footer></div>
   <div id="lang-tr" hidden>
   <header class="hero">
     <img src="assets/photo.jpg" alt="Umut Cansu">
@@ -478,7 +508,7 @@
   <h2>İlgi Alanları</h2>
   <p class="inline-info">Gömülü Sistemler &amp; DIY Elektronik · Linux &amp; İşletim Sistemleri · Yapay Zekâ &amp; LLM'ler</p>
 
-  <footer>Kaynak: <a href="https://github.com/umutcansu/CVBuilder">resume.json</a> · Son güncelleme: 2026-08-04</footer></div>
+  <footer>Kaynak: <a href="https://github.com/umutcansu/CVBuilder">resume.json</a> · Son güncelleme: 2026-08-05</footer></div>
 </div>
 <script>
   (function () {
